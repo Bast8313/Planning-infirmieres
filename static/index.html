@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planning Infirmières - Prototype</title>
+    <!-- Icônes et fonte -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <!-- Fichier de style local -->
+    <link rel="stylesheet" href="/static/style.css" />
+    <!-- Feuille de style de Leaflet pour la carte -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1>Planning Infirmières - Prototype</h1>
+
+      <!--
+        Formulaire d'ajout de patient
+        - Champ 'Nom' : optionnel, pour repérer le patient
+        - Champ 'Adresse' : texte complet utilisé pour géocoder (obtenir lat/lon)
+        - Champ 'Durée' : durée estimée du soin en minutes
+      -->
+      <div class="panel">
+        <h2><i class="fas fa-user-plus"></i> Ajouter un patient</h2>
+        <form id="addPatientForm">
+          <div class="controls">
+            <input type="text" id="name" placeholder="👤 Nom (optionnel)" />
+            <input type="text" id="address" placeholder="📍 Adresse complète" required />
+            <input type="number" id="duration" placeholder="⏱️ Durée (min)" value="30" min="1" max="240" />
+            <button type="submit"><i class="fas fa-plus"></i> Ajouter</button>
+          </div>
+        </form>
+      </div>
+
+      <!--
+        Zone d'optimisation
+        - Champ 'Adresse départ' : point de départ de l'infirmière (sera géocodé)
+        - Bouton 'Optimiser' : envoi la requête au backend pour calculer l'ordre
+      -->
+      <div class="panel">
+        <h2><i class="fas fa-route"></i> Point de départ & optimisation</h2>
+        <div class="controls">
+          <input type="text" id="startAddress" placeholder="🏥 Adresse départ (infirmière)" />
+          <button id="optimizeBtn"><i class="fas fa-magic"></i> Optimiser</button>
+        </div>
+      </div>
+
+      <!--
+        Carte Leaflet
+        - Affiche les positions des patients et trace la tournée optimisée
+        - Centrée par défaut sur les Landes (Peyrehorade) car tu as précisé
+      -->
+      <div id="map" style="height:500px"></div>
+    </div>
+
+    <!-- Zone de notification -->
+    <div id="notification" class="notification" style="display: none;">
+      <span id="notification-message"></span>
+      <button onclick="this.parentElement.style.display='none'" class="notification-close">&times;</button>
+    </div>
+
+    <!-- Script de Leaflet pour la carte -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Script application local (logique de communication avec l'API) -->
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,224 @@
+/* Variables CSS pour les couleurs et transitions */
+:root {
+  --primary: #2563eb;
+  --primary-light: #60a5fa;
+  --success: #059669;
+  --panel-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --transition: all 0.2s ease-in-out;
+}
+
+/* Styles globaux */
+body { 
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f0f9ff;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Style pour les notifications */
+.notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  min-width: 300px;
+  max-width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideIn 0.3s ease-out;
+}
+
+.notification.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+}
+
+.notification.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #059669;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  margin-left: 1rem;
+  opacity: 0.6;
+}
+
+.notification-close:hover {
+  opacity: 1;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+#app { 
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+/* Panel avec ombre et animation */
+.panel { 
+  background: var(--panel-bg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.12);
+}
+
+/* Inputs stylisés */
+input {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  transition: var(--transition);
+  margin-right: 8px;
+  background: white;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Boutons avec effet hover */
+button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+button[type="submit"] {
+  background: var(--success);
+}
+
+button[type="submit"]:hover {
+  background: #34d399;
+}
+
+/* Layout flexible */
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Carte avec bordure arrondie et ombre */
+#map { 
+  height: 60vh;
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 4px solid white;
+}
+
+/* Animation pour les marqueurs de la carte */
+.leaflet-marker-icon {
+  transition: transform 0.3s ease;
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.2);
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  #app { padding: 12px; }
+  .panel { padding: 1rem; }
+  
+  .controls { 
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  input { 
+    margin: 4px 0;
+    width: 100%;
+    font-size: 16px; /* évite le zoom iOS */
+  }
+  
+  button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+  
+  #map { 
+    height: 50vh;
+    border-width: 2px;
+  }
+}
+
+/* Tablettes et desktop */
+@media (min-width: 769px) {
+  .controls { flex-direction: row; }
+  input { flex: 1 1 200px; }
+  
+  button {
+    min-width: 120px;
+  }
+}
+
+/* Grand écran */
+@media (min-width: 1201px) {
+  input { flex: 1 1 250px; }
+}

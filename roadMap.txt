@@ -1,0 +1,64 @@
+Proposition de stack (recommandée pour ton projet)
+Backend
+Langage : Python 3.10+
+Framework : FastAPI (rapide, simple, docs OpenAPI auto)
+Géocodage : Nominatim (OpenStreetMap) via l'API public ou via geopy
+Routage / distances :
+Début : calculer distances "à vol d'oiseau" (Haversine) + heuristique TSP (nearest neighbor) pour prototype.
+Amélioration : OpenRouteService, OSRM, ou GraphHopper pour distances routières / temps réels (API HTTP).
+Résolution d'optimisation : OR-Tools (Google) pour TSP/VRP si besoin (prise en compte des durées des soins).
+Stockage : en mémoire pour prototype; SQLite pour persistance simple.
+Frontend
+HTML + CSS + JavaScript
+Carte : Leaflet (léger) avec tuiles OpenStreetMap
+UI : Bootstrap ou Bulma pour formes et mise en page simple
+Communication : fetch() vers l'API FastAPI pour ajouter patients et récupérer l'itinéraire optimisé
+Outils additionnels
+Dockerfile pour faciliter le déploiement
+requirements.txt ou pyproject.toml pour dépendances
+Tests : pytest
+Optionnel: interface mobile-friendly responsive
+Fonctions clés à prévoir (MVP)
+Saisie des patients (nom, adresse, durée estimée de soin, créneau horaire optionnel)
+Point de départ (adresse infirmière)
+Géocodage adresses -> lat/lon
+Construction matrice temps/distance (API routage ou Haversine)
+Optimisation de tournée (minimiser temps total). Prendre en compte :
+temps de trajet entre patients
+durée du soin au patient (service time)
+éventuellement contraintes temporelles (fenêtres horaires)
+Affichage du parcours optimisé sur carte + liste ordonnée
+Export (CSV/PDF) du planning
+Contraintes et points sensibles
+Les API de géocodage/routage publiques ont des limites de requêtes (Nominatim interdit le heavy-usage). Pour production, prévoir clé API (OpenRouteService, GraphHopper) ou héberger OSRM.
+L'optimisation exacte devient coûteuse si beaucoup de patients et contraintes : OR-Tools peut gérer mais il faudra adapter selon taille.
+Respect de la vie privée : stocker adresses des patients nécessite prudence (chiffrement / accès restreint).
+Calculer durée réelle = trafic + conditions; pour prototype, on peut s'en passer.
+Prochaines étapes concrètes (que je peux implémenter maintenant)
+Créer un squelette de projet Python + FastAPI minimal.
+Créer endpoint pour ajouter patients (adresse, durée), géocoder via geopy/Nominatim.
+Ajouter endpoint /optimize qui :
+calcule matrice distances via Haversine
+applique heuristique nearest neighbor en tenant compte des durées
+renvoie l'ordre et lat/lon du parcours
+Créer frontend statique simple (HTML + Leaflet + formulaire) qui consomme l'API.
+Packaging minimal (requirements.txt, README).
+
+
+========API==========
+
+Géocodage (traduire adresse -> lat/lon)
+Nominatim (OpenStreetMap) via la librairie geopy.
+Avantage : gratuit et simple pour un prototype.
+Limite : politique d'usage stricte (pas d'usage intensif), latence, précision variable. Pour production, utiliser une API avec clé (OpenRouteService, Google Geocoding, Mapbox) ou héberger ton propre service.
+Routage / distances
+Prototype : j'utilise la distance « à vol d'oiseau » (formule haversine) puis j'estime le temps via une vitesse moyenne (40 km/h). C'est une approximation utile pour tester la logique.
+Amélioration : utiliser OpenRouteService / OSRM / GraphHopper pour obtenir temps routiers réels et obstacles. Ces services permettent aussi d'obtenir un itinéraire (polyligne) à afficher sur la carte.
+Optimisation (ordre des visites)
+Prototype : heuristique nearest-neighbor (voisin le plus proche) — simple et rapide mais pas optimale.
+Version avancée : OR-Tools (Google) pour résoudre TSP/VRP avec contraintes (fenêtres horaires, durée de service, capacités).
+Qu'est-ce que Uvicorn ?
+Uvicorn est un serveur ASGI (Asynchronous Server Gateway Interface) pour exécuter des applications Python modernes (FastAPI, Starlette, etc.).
+Il sert l'application web Python (backend) et gère les connexions HTTP.
+On lance typiquement : uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+Avec FastAPI + Uvicorn, tu obtiens aussi une documentation interactive automatiquement (OpenAPI) disponible à /docs quand le serveur tourne.
